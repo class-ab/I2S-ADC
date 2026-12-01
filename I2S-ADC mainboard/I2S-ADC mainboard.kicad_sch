@@ -13511,16 +13511,6 @@
 	)
 	(wire
 		(pts
-			(xy 234.95 229.87) (xy 234.95 231.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ca28b0c1-f1e1-463d-921b-337989181306")
-	)
-	(wire
-		(pts
 			(xy 365.76 31.75) (xy 355.6 31.75)
 		)
 		(stroke
@@ -14259,16 +14249,6 @@
 		)
 		(uuid "ffa794fb-1a36-4b49-aa99-36cbb336f0e8")
 	)
-	(label "IN2P"
-		(at 350.52 229.87 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "013e2fdc-6e30-4c74-9791-3ec96e5f050e")
-	)
 	(label "Bd+"
 		(at 262.89 224.79 0)
 		(effects
@@ -14308,6 +14288,16 @@
 			(justify left bottom)
 		)
 		(uuid "0bed2e28-9d97-40fd-aa54-b55f42aa5fdb")
+	)
+	(label "IN2P"
+		(at 350.52 234.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0e6d5a64-ca25-4c46-951a-fe1eadd8da30")
 	)
 	(label "SEin"
 		(at 240.03 269.24 0)
@@ -14398,6 +14388,16 @@
 			(justify left bottom)
 		)
 		(uuid "325b6cb2-62e6-4cf8-b2d3-0b5af2c59371")
+	)
+	(label "IN2M"
+		(at 350.52 232.41 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "345c7df0-4959-40ec-8607-d92f8eab96eb")
 	)
 	(label "VBUS"
 		(at 160.02 218.44 180)
@@ -14639,16 +14639,6 @@
 		)
 		(uuid "9c497326-6420-4953-accd-8a47f949fb78")
 	)
-	(label "IN2M"
-		(at 350.52 227.33 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9d5cd096-1973-47b7-9227-860a2fd5773f")
-	)
 	(label "SEin"
 		(at 156.21 95.25 180)
 		(effects
@@ -14669,16 +14659,6 @@
 		)
 		(uuid "9dda5331-faa1-41dd-b8a0-316325e36d1d")
 	)
-	(label "IN1P"
-		(at 350.52 234.95 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "a12f3a1b-7698-4b0d-8bb1-02e978f726fd")
-	)
 	(label "VREF"
 		(at 226.06 124.46 180)
 		(effects
@@ -14688,6 +14668,16 @@
 			(justify right bottom)
 		)
 		(uuid "a140e3b1-ae68-44b5-895d-0cf0f89c6f1a")
+	)
+	(label "IN1P"
+		(at 350.52 229.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a3acf237-17e6-4c2c-b5d6-7e402c458d7b")
 	)
 	(label "IN1P"
 		(at 262.89 109.22 0)
@@ -14799,6 +14789,16 @@
 		)
 		(uuid "c6c32ad3-a3a5-4ab9-9ccc-eb9e366fe9cf")
 	)
+	(label "IN1M"
+		(at 350.52 227.33 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cb1af616-dad6-4634-8497-48ec4ea19dca")
+	)
 	(label "OUT_STLNK"
 		(at 99.06 87.63 0)
 		(effects
@@ -14848,16 +14848,6 @@
 			(justify left bottom)
 		)
 		(uuid "ddddc32a-6783-4625-a0b2-5c33b9e60f2a")
-	)
-	(label "IN1M"
-		(at 350.52 232.41 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e396f537-cc40-43df-9a7e-965501c845ae")
 	)
 	(label "BCLK"
 		(at 322.58 214.63 180)
@@ -16423,88 +16413,6 @@
 			(project "I2S-ADC mainboard"
 				(path "/d9918675-6c6d-41a8-b5bb-8b9a0134c9f0"
 					(reference "#PWR029")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 234.95 234.95 0)
-		(mirror y)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2145d8e2-b7e2-4a06-96b1-3fa1d47c6b20")
-		(property "Reference" "C49"
-			(at 232.41 233.68 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100nF"
-			(at 232.41 236.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 233.9848 238.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 234.95 234.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 234.95 234.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "2"
-			(uuid "f33fe067-7d6f-4c26-8f4d-45bbff7668c0")
-		)
-		(pin "1"
-			(uuid "6e522e25-d510-4fe0-ab12-ab7051969e7c")
-		)
-		(instances
-			(project "I2S-ADC mainboard"
-				(path "/d9918675-6c6d-41a8-b5bb-8b9a0134c9f0"
-					(reference "C49")
 					(unit 1)
 				)
 			)
@@ -20038,83 +19946,6 @@
 			(project "I2S-ADC mainboard"
 				(path "/d9918675-6c6d-41a8-b5bb-8b9a0134c9f0"
 					(reference "#PWR035")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 234.95 238.76 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5eff47ca-e45b-4149-b765-45588541696c")
-		(property "Reference" "#PWR042"
-			(at 234.95 245.11 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 234.95 242.824 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 234.95 238.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 234.95 238.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 234.95 238.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ca1b7038-599c-447f-a415-1976d83b46f9")
-		)
-		(instances
-			(project "I2S-ADC mainboard"
-				(path "/d9918675-6c6d-41a8-b5bb-8b9a0134c9f0"
-					(reference "#PWR042")
 					(unit 1)
 				)
 			)
