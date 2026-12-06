@@ -14797,7 +14797,7 @@
 		(uuid "aaff8045-4420-4a98-b6f9-a351dac2d8b6")
 	)
 	(label "IN2M"
-		(at 243.84 161.29 0)
+		(at 243.84 166.37 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14857,7 +14857,7 @@
 		(uuid "bc9cafff-20b0-40f7-a03d-bf2dc25d70a3")
 	)
 	(label "IN2P"
-		(at 243.84 166.37 0)
+		(at 243.84 161.29 0)
 		(effects
 			(font
 				(size 1.27 1.27)
