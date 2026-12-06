@@ -6243,13 +6243,13 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "easyeda2kicad:PJ-609BA"
+		(symbol "easyeda2kicad:PJ-611"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
+			(property "Reference" "Audio"
 				(at 0 10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6259,7 +6259,7 @@
 					)
 				)
 			)
-			(property "Value" "PJ-609BA"
+			(property "Value" "PJ-611"
 				(at 0 -12.7 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6269,7 +6269,7 @@
 					)
 				)
 			)
-			(property "Footprint" "easyeda2kicad:AUDIO-TH_PJ-609BA"
+			(property "Footprint" "easyeda2kicad:AUDIO-TH_PJ-611"
 				(at 0 -15.24 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6280,7 +6280,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://lcsc.com/product-detail/Others_HOOYA-PJ-609BA_C309277.html"
+			(property "Datasheet" "https://lcsc.com/product-detail/Others_HOOYA-PJ-611_C309278.html"
 				(at 0 -17.78 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6291,8 +6291,8 @@
 					)
 				)
 			)
-			(property "Description" "6.35mm 耳机插座 双声道（三件套）"
-				(at 0 -30.48 0)
+			(property "Description" ""
+				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -6313,7 +6313,7 @@
 					)
 				)
 			)
-			(property "MPN" "PJ-609BA"
+			(property "MPN" "PJ-611"
 				(at 0 -22.86 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6324,7 +6324,7 @@
 					)
 				)
 			)
-			(property "LCSC Part" "C309277"
+			(property "LCSC Part" "C309278"
 				(at 0 -25.4 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6346,10 +6346,10 @@
 					)
 				)
 			)
-			(symbol "PJ-609BA_0_1"
+			(symbol "PJ-611_0_1"
 				(rectangle
-					(start -7.87 2.54)
-					(end -6.35 -5.08)
+					(start -8.38 1.52)
+					(end -6.86 -5.08)
 					(stroke
 						(width 0)
 						(type default)
@@ -6358,9 +6358,9 @@
 						(type background)
 					)
 				)
-				(bezier
+				(polyline
 					(pts
-						(xy -4.83 0) (xy -4.83 -0.76) (xy -3.81 -0.76) (xy -3.81 0)
+						(xy -2.54 5.08) (xy -2.79 3.56)
 					)
 					(stroke
 						(width 0)
@@ -6372,7 +6372,7 @@
 				)
 				(polyline
 					(pts
-						(xy 1.27 5.08) (xy 1.02 3.56)
+						(xy -1.27 0) (xy -1.02 -1.27)
 					)
 					(stroke
 						(width 0)
@@ -6384,7 +6384,7 @@
 				)
 				(polyline
 					(pts
-						(xy 1.27 0) (xy 1.52 -1.27)
+						(xy -0.13 -5.08) (xy 0.13 -6.35)
 					)
 					(stroke
 						(width 0)
@@ -6396,7 +6396,7 @@
 				)
 				(polyline
 					(pts
-						(xy 1.27 -5.08) (xy 1.52 -6.35)
+						(xy 5.08 5.08) (xy -7.62 5.08) (xy -7.62 1.52)
 					)
 					(stroke
 						(width 0)
@@ -6408,7 +6408,7 @@
 				)
 				(polyline
 					(pts
-						(xy 3.81 5.08) (xy -3.81 5.08) (xy -3.81 0)
+						(xy 5.08 2.54) (xy -2.54 2.54) (xy -2.54 5.08) (xy -2.29 3.56)
 					)
 					(stroke
 						(width 0)
@@ -6420,7 +6420,7 @@
 				)
 				(polyline
 					(pts
-						(xy 3.81 2.54) (xy 1.27 2.54) (xy 1.27 5.08) (xy 1.52 3.56)
+						(xy 5.08 0) (xy -2.29 0) (xy -3.05 1.02) (xy -3.56 0)
 					)
 					(stroke
 						(width 0)
@@ -6432,7 +6432,7 @@
 				)
 				(polyline
 					(pts
-						(xy 3.81 0) (xy -0.76 0) (xy -1.27 1.02) (xy -1.78 0)
+						(xy 5.08 -2.54) (xy -1.27 -2.54) (xy -1.27 0) (xy -1.52 -1.27)
 					)
 					(stroke
 						(width 0)
@@ -6444,7 +6444,7 @@
 				)
 				(polyline
 					(pts
-						(xy 3.81 -2.54) (xy 1.27 -2.54) (xy 1.27 0) (xy 1.02 -1.27)
+						(xy 5.08 -5.08) (xy -1.14 -5.08) (xy -1.78 -4.06) (xy -2.29 -5.08)
 					)
 					(stroke
 						(width 0)
@@ -6456,19 +6456,7 @@
 				)
 				(polyline
 					(pts
-						(xy 3.81 -5.08) (xy 0.51 -5.08) (xy 0 -4.06) (xy -0.51 -5.08)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 3.81 -7.62) (xy 1.27 -7.62) (xy 1.27 -5.08) (xy 1.02 -6.35)
+						(xy 5.08 -7.62) (xy -0.13 -7.62) (xy -0.13 -5.08) (xy -0.38 -6.35)
 					)
 					(stroke
 						(width 0)
@@ -6479,7 +6467,7 @@
 					)
 				)
 				(pin unspecified line
-					(at 6.35 5.08 180)
+					(at 7.62 5.08 180)
 					(length 2.54)
 					(name "2"
 						(effects
@@ -6497,7 +6485,7 @@
 					)
 				)
 				(pin unspecified line
-					(at 6.35 2.54 180)
+					(at 7.62 2.54 180)
 					(length 2.54)
 					(name "3"
 						(effects
@@ -6515,7 +6503,7 @@
 					)
 				)
 				(pin unspecified line
-					(at 6.35 0 180)
+					(at 7.62 0 180)
 					(length 2.54)
 					(name "4"
 						(effects
@@ -6533,7 +6521,7 @@
 					)
 				)
 				(pin unspecified line
-					(at 6.35 -2.54 180)
+					(at 7.62 -2.54 180)
 					(length 2.54)
 					(name "5"
 						(effects
@@ -6551,7 +6539,7 @@
 					)
 				)
 				(pin unspecified line
-					(at 6.35 -5.08 180)
+					(at 7.62 -5.08 180)
 					(length 2.54)
 					(name "6"
 						(effects
@@ -6569,7 +6557,7 @@
 					)
 				)
 				(pin unspecified line
-					(at 6.35 -7.62 180)
+					(at 7.62 -7.62 180)
 					(length 2.54)
 					(name "7"
 						(effects
@@ -9835,6 +9823,12 @@
 		(uuid "1c00a874-f4a1-425b-8d74-9b268076d061")
 	)
 	(junction
+		(at 238.76 262.89)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "1c3513f9-9dba-4f96-89f6-b6c6ffc4725d")
+	)
+	(junction
 		(at 262.89 40.64)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -9881,6 +9875,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "262f3c83-612d-45db-8efe-ad9ec5dc1a16")
+	)
+	(junction
+		(at 238.76 257.81)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2b697731-a050-4ef5-a66e-45406aa624cd")
 	)
 	(junction
 		(at 76.2 68.58)
@@ -10129,12 +10129,6 @@
 		(uuid "78dc46da-3935-407b-b67f-cef66deff4f1")
 	)
 	(junction
-		(at 238.76 262.89)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "80ba1795-f9df-470a-a4ca-9de3c2efe9cb")
-	)
-	(junction
 		(at 320.04 212.09)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -10319,12 +10313,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c1f5d82c-0fc8-49e3-8d2c-09fdb0e40edc")
-	)
-	(junction
-		(at 238.76 257.81)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c26d02f6-d831-450d-845e-03392d4fafe4")
 	)
 	(junction
 		(at 367.03 214.63)
@@ -20259,6 +20247,131 @@
 		)
 	)
 	(symbol
+		(lib_id "easyeda2kicad:PJ-611")
+		(at 231.14 262.89 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "600cea41-20af-4f95-8535-47f2a2126d30")
+		(property "Reference" "J1"
+			(at 229.49 252.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PJ-611"
+			(at 229.49 255.27 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "easyeda2kicad:AUDIO-TH_PJ-611"
+			(at 231.14 278.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://lcsc.com/product-detail/Others_HOOYA-PJ-611_C309278.html"
+			(at 231.14 280.67 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 231.14 262.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "HOOYA(皓宇电子)"
+			(at 231.14 283.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "PJ-611"
+			(at 231.14 285.75 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C309278"
+			(at 231.14 288.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "18e428c0-a51e-481f-9704-d695a741793c")
+		)
+		(pin "6"
+			(uuid "78eb2d5a-7169-4fe3-a81f-1589232b7641")
+		)
+		(pin "7"
+			(uuid "1c3ff693-35e3-447d-88f2-792c8503de5c")
+		)
+		(pin "2"
+			(uuid "9d40996d-1585-421d-b6ef-386289f7b38f")
+		)
+		(pin "3"
+			(uuid "acff422d-793d-4607-82fb-e55b55fb3f01")
+		)
+		(pin "5"
+			(uuid "340e11e7-53b7-4ca8-8765-25e578adb77b")
+		)
+		(instances
+			(project "I2S-ADC mainboard"
+				(path "/d9918675-6c6d-41a8-b5bb-8b9a0134c9f0"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 171.45 167.64 0)
 		(mirror y)
@@ -22007,131 +22120,6 @@
 			(project "I2S-ADC mainboard"
 				(path "/d9918675-6c6d-41a8-b5bb-8b9a0134c9f0"
 					(reference "R18")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "easyeda2kicad:PJ-609BA")
-		(at 232.41 262.89 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "7bcbdfee-a45e-4b56-b950-9865b6898c8c")
-		(property "Reference" "J1"
-			(at 230.38 252.73 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PJ-609BA"
-			(at 230.38 255.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "easyeda2kicad:AUDIO-TH_PJ-609BA"
-			(at 232.41 278.13 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://lcsc.com/product-detail/Others_HOOYA-PJ-609BA_C309277.html"
-			(at 232.41 280.67 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "6.35mm 耳机插座 双声道（三件套）"
-			(at 232.41 293.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "HOOYA(皓宇电子)"
-			(at 232.41 283.21 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "PJ-609BA"
-			(at 232.41 285.75 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part" "C309277"
-			(at 232.41 288.29 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "4"
-			(uuid "da9cdfa7-f531-49c9-b719-055f55ebb04e")
-		)
-		(pin "2"
-			(uuid "e3dcd7c2-8118-4a1f-8748-3ad610c272bd")
-		)
-		(pin "5"
-			(uuid "9891d060-149c-4794-a384-5e1ac5a76cd5")
-		)
-		(pin "6"
-			(uuid "3bb40293-39a8-4120-86f9-04f934050518")
-		)
-		(pin "7"
-			(uuid "1808c816-8c06-49f6-a0c8-0a8ead43a2dd")
-		)
-		(pin "3"
-			(uuid "91b044f3-0f31-4d13-9bbd-9145cab87c35")
-		)
-		(instances
-			(project "I2S-ADC mainboard"
-				(path "/d9918675-6c6d-41a8-b5bb-8b9a0134c9f0"
-					(reference "J1")
 					(unit 1)
 				)
 			)
