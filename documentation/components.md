@@ -107,7 +107,7 @@ easyeda2kicad --full --lcsc_id=Cx --output  C:\Users\aiden\Documents\GitHub\kica
 
 **J1:** 6.35mm stereo jack right-angled (PJ-609BA)
 
-- JLC: https://jlcpcb.com/partdetail/HOOYA-PJ609BA/C309277
+- JLC: https://jlcpcb.com/partdetail/HOOYA-PJ611/C309278
 
 **J2:** USB-C SMD connector (1054500101)
 
