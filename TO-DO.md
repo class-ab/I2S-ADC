@@ -1,24 +1,8 @@
-- ESD protection revamp for XLR input
-  
-  - VRWM = 3.3V
-  
-  - unidirectional, anode to GND
-  
-  - leakage at VRWM sub 100nA typical, 1microA max
-  
-  - sub 50pF (some sources say 10pF) at 0V
-  
-  - IEC61000-4-2 static rating
-  
-  - clamp voltage as low as possible
+add volume potentiometers
 
-- ESD protection for J1 (guitar input)
+- input 1, input 2, output
 
-- add volume potentiometers
-  
-  - input 1, input 2, output
-  
-  - wire on board or pin headers?
+- wire on board or pin headers?
 
 - add general purpose GPIO
   
@@ -29,3 +13,5 @@
   - at least 3 ADC
   
   - at least 3 GPIO
+
+
