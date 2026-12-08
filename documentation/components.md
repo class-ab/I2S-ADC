@@ -10,9 +10,9 @@ easyeda2kicad --full --lcsc_id=Cx --output  C:\Users\aiden\Documents\GitHub\kica
 
 #### Power:
 
-**C3-11, C19-21, C32, C39, C42, C50-52:** https://jlcpcb.com/partdetail/YAGEO-CC0603KRX7R9BB104/C14663 (100nF)
+**C3-11, C19-21, C32, C39, C42, C49-52:** https://jlcpcb.com/partdetail/YAGEO-CC0603KRX7R9BB104/C14663 (100nF)
 
-- decoupling caps for 9x VDD (+VBAT, VDDA, VREF+), 3x AVDD, DREG, IOVDD, 1x TLV9152
+- decoupling caps for literally everything
 
 **C12-13, C17, C25-26:** https://jlcpcb.com/partdetail/16531-CL10A105KB8NNNC/C15849 (1uF)
 
@@ -58,9 +58,9 @@ easyeda2kicad --full --lcsc_id=Cx --output  C:\Users\aiden\Documents\GitHub\kica
 
 - Datasheet: https://www.ti.com/lit/ds/symlink/tac5242.pdf
 
-**C22-24, C30-31, C36-37, C43:** https://jlcpcb.com/partdetail/97651-CL10A106MA8NRNC/C96446 (10uF)
+**C22-24, C30-31, C36-37, C43, C56:** https://jlcpcb.com/partdetail/97651-CL10A106MA8NRNC/C96446 (10uF)
 
-- decoupling caps for TAC5242, TPS63070 and TLV9152
+- bulk decoupling caps for literally everything
 
 # Audio buffer/filter
 
@@ -92,7 +92,7 @@ easyeda2kicad --full --lcsc_id=Cx --output  C:\Users\aiden\Documents\GitHub\kica
 
 **FB1-2:** https://jlcpcb.com/partdetail/Sunlord-GZ2012D601TF/C1017
 
-**D1-2:** https://jlcpcb.com/partdetail/onsemi-ESD5Z33T1G/C61148
+**D1-2:** https://jlcpcb.com/partdetail/DongChen-DCE3315D5/C55127436
 **R16-17, R22:** https://jlcpcb.com/partdetail/YAGEO-RT0603BRD071KL/C110776 (1k)
 
 **R13, R14:** https://jlcpcb.com/partdetail/3448513-TC0325B2001T5F/C2989090 (2k)
@@ -103,9 +103,27 @@ easyeda2kicad --full --lcsc_id=Cx --output  C:\Users\aiden\Documents\GitHub\kica
 
 **C48:** https://jlcpcb.com/partdetail/YAGEO-CC0603FRNPO9BN102/C309468 (1nF)
 
+**U_:** OPA1622
+
+- JLC: https://jlcpcb.com/partdetail/TexasInstruments-OPA1622IDRCR/C2876559
+
+- Datasheet: https://www.ti.com/lit/ds/symlink/opa1622.pdf
+
+**R29-32:** https://jlcpcb.com/partdetail/PANASONIC-ERA3AEB4021V/C491130
+
+**R33-36:** https://jlcpcb.com/partdetail/23906-0603WAF4700T5E/C23179
+
+**R37-38:** https://jlcpcb.com/partdetail/18591-1206W4F100JT5E/C17903
+
+**C57-60:** https://jlcpcb.com/partdetail/YAGEO-CC0805FRNPO9BN820/C527189
+
+**C61-62:** https://jlcpcb.com/partdetail/Lelon-VZH471M1HTR1616/C249934
+
+**D4:** https://jlcpcb.com/partdetail/GOODWORK-PESD3V3L2BT/C28310456
+
 # Connectors
 
-**J1:** 6.35mm stereo jack right-angled (PJ-609BA)
+**J1, J5:** 6.35mm stereo jack right-angled (PJ-609BA)
 
 - JLC: https://jlcpcb.com/partdetail/HOOYA-PJ611/C309278
 
@@ -155,11 +173,11 @@ easyeda2kicad --full --lcsc_id=Cx --output  C:\Users\aiden\Documents\GitHub\kica
 
 **R2:** https://jlcpcb.com/partdetail/YAGEO-RT0603BRD0751KL/C861458 (51k)
 
-**R3, R5, R20-21:** https://jlcpcb.com/partdetail/YAGEO-RT0603BRD0710KL/C95204 (10k)
+**R3, R5, R20-21, R25-28:** https://jlcpcb.com/partdetail/YAGEO-RT0603BRD0710KL/C95204 (10k)
 
 **R4, R6-8:** https://jlcpcb.com/partdetail/YAGEO-RT0603BRD07100KL/C122538 (100k)
 
-**R18-19:** https://jlcpcb.com/partdetail/23913-0603WAF5101T5E/C23186 (5.1k)
+**R18-19, R24:** https://jlcpcb.com/partdetail/23913-0603WAF5101T5E/C23186 (5.1k)
 
 **U9:** https://jlcpcb.com/partdetail/Stmicroelectronics-USBLC62SC6/C7519
 
