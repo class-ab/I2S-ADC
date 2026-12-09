@@ -117,7 +117,7 @@ easyeda2kicad --full --lcsc_id=Cx --output  C:\Users\aiden\Documents\GitHub\kica
 
 **C57-60:** https://jlcpcb.com/partdetail/YAGEO-CC0805FRNPO9BN820/C527189
 
-**C61-62:** https://jlcpcb.com/partdetail/Lelon-VZH471M1HTR1616/C249934
+**C61-62:** https://jlcpcb.com/partdetail/FOLLON-EFVL016ADA471M06B0/C53433360
 
 **D4:** https://jlcpcb.com/partdetail/GOODWORK-PESD3V3L2BT/C28310456
 
