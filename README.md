@@ -2,9 +2,9 @@
 
 DIY audio interface for one 6.35mm mono instrument jack (unity gain) and one microphone XLR (NO PHANTOM POWER) with 31.8dB gain in hardware, with one 6.35mm stereo line-level **and** headphone (combined) output! All runs on an STM32F446VET6 microcontroller and a TAC5242 audio codec (ADC + DAC). Software permitting, can also function as a rudimentary guitar effects pedal using DSP (e.g. DaisyDSP) on the STM32.
 
-top_view_back
+![e](documentation/media/top_view_back.png)
 
-top_view_front
+![e](documentation/media/top_view_front.png)
 
 # Hardware:
 
@@ -20,7 +20,7 @@ top_view_front
 
 - Designed for SM58 mics (or equivalent), NO PHANTOM POWER!!!!
 
-XLR_input
+![e](documentation/media/XLR_input.png)
 
 #### Line level signal path:
 
@@ -36,7 +36,7 @@ XLR_input
 
 - Designed for guitar inputs (explains R9's super high impedance, as a passive guitar would also have a similar impedance, easily overwhelmed by an op-amp input buffer)
 
-line_input, schem_inputs
+![e](documentation/media/line_input.png)![e](documentation/media/schem_inputs.png)
 
 #### Power:
 
@@ -54,9 +54,9 @@ line_input, schem_inputs
 
 - Additionally, the USB spec says VBUS should have no more than 10uF of capacitance, but I have a decent bit more than that. BUT, I believe that because these capacitors are running at such low voltages, they should not conduct as effectively as they should, so the actual capacitance should be much lower...
 
-- Extensive VBUS noise mitigation attempts, seen through C28, C51-55, FB3, D3 (ESD technically) and R23. May not work at all! Remains to be seen and tested!!!
+- Extensive VBUS noise mitigation attempts, seen through C28, C51-55, FB3, D3 (ESD technically) and R23. May not work at all! Remains to be seen and tested!!! (P.S. ignore the USB-C 3D model alignment, I fixed it AFTER taking the images, and so I don't wanna have to go back and update them all :sob:)
 
-power, schem_power
+![e](documentation/media/power.png)![e](documentation/media/schem_power.png)
 
 #### TAC5242 (audio codec IC):
 
@@ -72,7 +72,7 @@ power, schem_power
 
 - Runs at 48kHz, 16bit input and output (set by STM32)
 
-schem_TAC5242
+![e](documentation/media/schem_TAC5242.png)
 
 #### STM32F446VET6:
 
@@ -92,7 +92,7 @@ schem_TAC5242
 
 - 7x external GPIO broken out for future use, e.g. footswitches, potentiometers, etc
 
-STM32
+![e](documentation/media/STM32.png)
 
 #### Stereo headphone/line output:
 
@@ -104,7 +104,9 @@ STM32
 
 - Outputs single ended DC biased Left and Right channel, subtracted back to 0V (GND) through R33-38 and C60-61
 
-line_output, schem_outputs
+![e](documentation/media/line_output.png)
+
+![e](documentation/media/schem_outputs.png)
 
 ### CAD: (case etc) https://cad.onshape.com/documents/c369caa7cd2862a9b1a5d369/w/54f028640dd34e570713c844/e/c3c091b3bab49bfe736dab48
 
