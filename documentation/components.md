@@ -113,7 +113,7 @@ easyeda2kicad --full --lcsc_id=Cx --output  C:\Users\aiden\Documents\GitHub\kica
 
 **C48:** https://jlcpcb.com/partdetail/YAGEO-CC0603FRNPO9BN102/C309468 (1nF)
 
-**U_:** OPA1622
+**U10:** OPA1622
 
 - JLC: https://jlcpcb.com/partdetail/TexasInstruments-OPA1622IDRCR/C2876559
 
@@ -185,7 +185,7 @@ easyeda2kicad --full --lcsc_id=Cx --output  C:\Users\aiden\Documents\GitHub\kica
 
 **R3, R5, R20-21, R25-28:** https://jlcpcb.com/partdetail/YAGEO-RT0603BRD0710KL/C95204 (10k)
 
-**R4, R6-8:** https://jlcpcb.com/partdetail/YAGEO-RT0603BRD07100KL/C122538 (100k)
+**R4, R7-8:** https://jlcpcb.com/partdetail/YAGEO-RT0603BRD07100KL/C122538 (100k)
 
 **R18-19, R24:** https://jlcpcb.com/partdetail/23913-0603WAF5101T5E/C23186 (5.1k)
 
@@ -199,4 +199,4 @@ easyeda2kicad --full --lcsc_id=Cx --output  C:\Users\aiden\Documents\GitHub\kica
 
 **C55:** https://jlcpcb.com/partdetail/350246-CL21A225KBQNNNE/C377773
 
-**R33:** https://jlcpcb.com/partdetail/25926-0603WAF390LT5E/C25183
+**R23:** https://jlcpcb.com/partdetail/25926-0603WAF390LT5E/C25183
