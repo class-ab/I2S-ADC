@@ -50,6 +50,16 @@ easyeda2kicad --full --lcsc_id=Cx --output  C:\Users\aiden\Documents\GitHub\kica
 
 - 0603 footprint
 
+#### Other things lol:
+
+**D5:** https://jlcpcb.com/partdetail/Hubei_KENTOElec-KT0603W/C2290
+
+**D6:** https://jlcpcb.com/partdetail/Hubei_KENTOElec-KT0603R/C2286
+
+**R39:** https://jlcpcb.com/partdetail/23867-0603WAF330JT5E/C23140
+
+**R40:** https://jlcpcb.com/partdetail/4682-0603WAF750JT5E/C4275
+
 # Audio codec
 
 **U2:** TAC5242
