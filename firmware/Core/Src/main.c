@@ -21,7 +21,8 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "audio_stream.h"
+#include "tusb.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -31,6 +32,14 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
+
+/*
+ * OPA1622 headphone-amplifier enable wiring:
+ * PC5 drives the board's ENA net. A board-level 5.1 kOhm pull-down keeps the
+ * amplifier shut down while the MCU is in reset or PC5 is not yet configured.
+ */
+#define OPA1622_ENA_GPIO_Port GPIOC
+#define OPA1622_ENA_Pin       GPIO_PIN_5
 
 /* USER CODE END PD */
 
@@ -47,8 +56,6 @@ SAI_HandleTypeDef hsai_BlockB1;
 DMA_HandleTypeDef hdma_sai1_a;
 DMA_HandleTypeDef hdma_sai1_b;
 
-PCD_HandleTypeDef hpcd_USB_OTG_FS;
-
 /* USER CODE BEGIN PV */
 
 /* USER CODE END PV */
@@ -59,7 +66,7 @@ void PeriphCommonClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_DMA_Init(void);
 static void MX_SAI1_Init(void);
-static void MX_USB_OTG_FS_PCD_Init(void);
+static void MX_USB_OTG_FS_Init(void);
 static void MX_ADC1_Init(void);
 /* USER CODE BEGIN PFP */
 
@@ -76,6 +83,11 @@ static void MX_ADC1_Init(void);
   */
 int main(void)
 {
+  const tusb_rhport_init_t usb_init =
+  {
+    .role = TUSB_ROLE_DEVICE,
+    .speed = TUSB_SPEED_FULL
+  };
 
   /* USER CODE BEGIN 1 */
 
@@ -104,9 +116,39 @@ int main(void)
   MX_GPIO_Init();
   MX_DMA_Init();
   MX_SAI1_Init();
-  MX_USB_OTG_FS_PCD_Init();
+  MX_USB_OTG_FS_Init();
   MX_ADC1_Init();
   /* USER CODE BEGIN 2 */
+
+  /*
+   * Let the board-level codec supplies and strapping pins settle before
+   * generating SAI clocks. The TAC5242 uses hardware straps for I2S mode.
+   */
+  HAL_Delay(10U);
+
+  /*
+   * Start both SAI DMA directions before enabling the headphone amplifier.
+   * AudioStream_Start() clears the TX DMA buffer to digital silence, and
+   * playback remains silent until the USB playback ring has been primed.
+   */
+  if (AudioStream_Start(&hsai_BlockA1, &hsai_BlockB1) != HAL_OK)
+  {
+    Error_Handler();
+  }
+
+  /*
+   * Let the codec see stable SAI clocks and zero-valued transmit samples
+   * before unmuting the OPA1622. Keep this delay before TinyUSB is initialized,
+   * so no USB host control requests need servicing during the wait.
+   */
+  HAL_Delay(10U);
+  HAL_GPIO_WritePin(OPA1622_ENA_GPIO_Port, OPA1622_ENA_Pin, GPIO_PIN_SET);
+
+  /* Initialize TinyUSB only after the local audio hardware has settled. */
+  if (tusb_init(0U, &usb_init) == false)
+  {
+    Error_Handler();
+  }
 
   /* USER CODE END 2 */
 
@@ -117,6 +159,8 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    tud_task();
+    AudioStream_Task();
   }
   /* USER CODE END 3 */
 }
@@ -177,13 +221,15 @@ void PeriphCommonClock_Config(void)
 
   /** Initializes the peripherals clock
   */
-  PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_SAI1;
+  PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_SAI1 | RCC_PERIPHCLK_CLK48;
+  PeriphClkInitStruct.Clk48ClockSelection = RCC_CLK48CLKSOURCE_PLLQ;
   PeriphClkInitStruct.PLLI2S.PLLI2SN = 192;
   PeriphClkInitStruct.PLLI2S.PLLI2SP = RCC_PLLI2SP_DIV2;
   PeriphClkInitStruct.PLLI2S.PLLI2SM = 5;
   PeriphClkInitStruct.PLLI2S.PLLI2SR = 2;
   PeriphClkInitStruct.PLLI2S.PLLI2SQ = 5;
-  PeriphClkInitStruct.PLLI2SDivQ = 5;
+  /* The register stores DIVQ - 1: a value of 4 divides PLLI2S_Q by 5. */
+  PeriphClkInitStruct.PLLI2SDivQ = 4;
   PeriphClkInitStruct.Sai1ClockSelection = RCC_SAI1CLKSOURCE_PLLI2S;
   if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
   {
@@ -263,7 +309,8 @@ static void MX_SAI1_Init(void)
   hsai_BlockA1.Init.AudioMode = SAI_MODEMASTER_TX;
   hsai_BlockA1.Init.DataSize = SAI_DATASIZE_32;
   hsai_BlockA1.Init.FirstBit = SAI_FIRSTBIT_MSB;
-  hsai_BlockA1.Init.ClockStrobing = SAI_CLOCKSTROBING_RISINGEDGE;
+  /* For a transmitter, HAL maps FALLINGEDGE to CKSTR=1 as required by the codec. */
+  hsai_BlockA1.Init.ClockStrobing = SAI_CLOCKSTROBING_FALLINGEDGE;
   hsai_BlockA1.Init.Synchro = SAI_ASYNCHRONOUS;
   hsai_BlockA1.Init.OutputDrive = SAI_OUTPUTDRIVE_DISABLE;
   hsai_BlockA1.Init.NoDivider = SAI_MASTERDIVIDER_ENABLE;
@@ -291,7 +338,10 @@ static void MX_SAI1_Init(void)
   hsai_BlockB1.Init.Protocol = SAI_FREE_PROTOCOL;
   hsai_BlockB1.Init.AudioMode = SAI_MODESLAVE_RX;
   hsai_BlockB1.Init.DataSize = SAI_DATASIZE_32;
+  /* The HAL computes a divider even for slave blocks; keep it nonzero. */
+  hsai_BlockB1.Init.AudioFrequency = SAI_AUDIO_FREQUENCY_48K;
   hsai_BlockB1.Init.FirstBit = SAI_FIRSTBIT_MSB;
+  /* For a receiver, HAL maps RISINGEDGE to CKSTR=1 as required by the codec. */
   hsai_BlockB1.Init.ClockStrobing = SAI_CLOCKSTROBING_RISINGEDGE;
   hsai_BlockB1.Init.Synchro = SAI_SYNCHRONOUS;
   hsai_BlockB1.Init.OutputDrive = SAI_OUTPUTDRIVE_DISABLE;
@@ -321,38 +371,29 @@ static void MX_SAI1_Init(void)
 }
 
 /**
-  * @brief USB_OTG_FS Initialization Function
+  * @brief Initialize the pins and clock used by TinyUSB's OTG FS DWC2 driver.
   * @param None
   * @retval None
   */
-static void MX_USB_OTG_FS_PCD_Init(void)
+static void MX_USB_OTG_FS_Init(void)
 {
+   GPIO_InitTypeDef GPIO_InitStruct = {0};
 
-  /* USER CODE BEGIN USB_OTG_FS_Init 0 */
+   __HAL_RCC_GPIOA_CLK_ENABLE();
+   __HAL_RCC_USB_OTG_FS_CLK_ENABLE();
 
-  /* USER CODE END USB_OTG_FS_Init 0 */
+   GPIO_InitStruct.Pin = GPIO_PIN_11 | GPIO_PIN_12;
+   GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+   GPIO_InitStruct.Pull = GPIO_NOPULL;
+   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
+   GPIO_InitStruct.Alternate = GPIO_AF10_OTG_FS;
+   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /* USER CODE BEGIN USB_OTG_FS_Init 1 */
-
-  /* USER CODE END USB_OTG_FS_Init 1 */
-  hpcd_USB_OTG_FS.Instance = USB_OTG_FS;
-  hpcd_USB_OTG_FS.Init.dev_endpoints = 6;
-  hpcd_USB_OTG_FS.Init.speed = PCD_SPEED_FULL;
-  hpcd_USB_OTG_FS.Init.dma_enable = DISABLE;
-  hpcd_USB_OTG_FS.Init.phy_itface = PCD_PHY_EMBEDDED;
-  hpcd_USB_OTG_FS.Init.Sof_enable = DISABLE;
-  hpcd_USB_OTG_FS.Init.low_power_enable = DISABLE;
-  hpcd_USB_OTG_FS.Init.lpm_enable = DISABLE;
-  hpcd_USB_OTG_FS.Init.vbus_sensing_enable = DISABLE;
-  hpcd_USB_OTG_FS.Init.use_dedicated_ep1 = DISABLE;
-  if (HAL_PCD_Init(&hpcd_USB_OTG_FS) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN USB_OTG_FS_Init 2 */
-
-  /* USER CODE END USB_OTG_FS_Init 2 */
-
+   /*
+    * TinyUSB's DWC2 driver owns OTG FS register setup and IRQ dispatch. Set
+    * priority here; tud_init() enables the interrupt when the stack is ready.
+    */
+   HAL_NVIC_SetPriority(OTG_FS_IRQn, 5, 0);
 }
 
 /**
@@ -394,8 +435,12 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
   __HAL_RCC_GPIOD_CLK_ENABLE();
 
-  /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOC, GPIO_PIN_5, GPIO_PIN_RESET);
+  /*
+   * Preload PC5's output latch low before changing the pin to output mode.
+   * This prevents a brief unintended high pulse; the board pull-down also
+   * holds ENA low during reset and before this GPIO initialization runs.
+   */
+  HAL_GPIO_WritePin(OPA1622_ENA_GPIO_Port, OPA1622_ENA_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pins : PA2 PA3 */
   GPIO_InitStruct.Pin = GPIO_PIN_2|GPIO_PIN_3;
@@ -405,12 +450,12 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Alternate = GPIO_AF7_USART2;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : PC5 */
-  GPIO_InitStruct.Pin = GPIO_PIN_5;
+  /* Configure PC5 as the push-pull output that controls the OPA1622 ENA net. */
+  GPIO_InitStruct.Pin = OPA1622_ENA_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+  HAL_GPIO_Init(OPA1622_ENA_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pin : PB2 */
   GPIO_InitStruct.Pin = GPIO_PIN_2;
