@@ -10,14 +10,15 @@
 #define OPA1622_ENA_Pin GPIO_PIN_5
 
 // define 3x volume pins PA5, PA6, PA7
-#define XLR_IN_VOL_PORT GPIOA
+#define VOL_POT_PORT GPIOA
 #define XLR_IN_VOL_Pin GPIO_PIN_5
-
-#define LINE_IN_VOL_PORT GPIOA
 #define LINE_IN_VOL_Pin GPIO_PIN_6
-
-#define OUT_VOL_PORT GPIOA
 #define OUT_VOL_Pin GPIO_PIN_7
+
+// define white and red LED pins 
+#define LED_PORT GPIOB
+#define LED_RED_Pin GPIO_PIN_8
+#define LED_WHITE_Pin GPIO_PIN_9
 
 // ADC HAL driver struct initialisations
 ADC_HandleTypeDef hadc1;
@@ -74,6 +75,9 @@ int main(void) {
   MX_SAI1_Init();
   MX_USB_OTG_FS_Init();
   MX_ADC1_Init();
+
+  // turn ON white enabled/boot light
+  HAL_GPIO_WritePin(LED_PORT, LED_WHITE_Pin, GPIO_PIN_SET);
 
   // delay 10ms (blocking), allows I2S, etc, to settle
   HAL_Delay(10U);
@@ -441,15 +445,23 @@ static void MX_GPIO_Init(void) {
   GPIO_InitStruct.Pin = XLR_IN_VOL_Pin | LINE_IN_VOL_Pin | OUT_VOL_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_ANALOG;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
-  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+  HAL_GPIO_Init(VOL_POT_PORT, &GPIO_InitStruct);
+
+  // PB8, PB9: red/white LED pins
+  GPIO_InitStruct.Pin = LED_WHITE_Pin | LED_RED_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(LED_PORT, &GPIO_InitStruct);
 }
 
 // function for errors (when they occur)
 void Error_Handler(void) {
-  /* USER CODE BEGIN Error_Handler_Debug */
-  /* User can add his own implementation to report the HAL error return state */
+  // turn ON red ERROR light
+  HAL_GPIO_WritePin(LED_PORT, LED_RED_Pin, GPIO_PIN_SET);
+
+  // error handler:
   __disable_irq();
   while (1) {
   }
-  /* USER CODE END Error_Handler_Debug */
 }

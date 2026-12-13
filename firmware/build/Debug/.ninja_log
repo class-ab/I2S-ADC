@@ -46,3 +46,5 @@
 18	503	8188607718622778	CMakeFiles/I2S-ADC.dir/Core/Src/main.c.obj	a6bcbbcd2187affe
 27	504	8188607718710070	CMakeFiles/I2S-ADC.dir/Core/Src/audio_stream.c.obj	435f941f89b32190
 504	817	8188607723487423	I2S-ADC.elf	f18a8803dcde7ddd
+21	526	8188621544761192	CMakeFiles/I2S-ADC.dir/Core/Src/main.c.obj	a6bcbbcd2187affe
+526	845	8188621549809786	I2S-ADC.elf	f18a8803dcde7ddd
