@@ -29,6 +29,9 @@
 #define AUDIO_DMA_WORDS_PER_HALF         (AUDIO_DMA_FRAMES_PER_HALF * AUDIO_CHANNEL_COUNT)
 /* Circular DMA has two halves, so its complete transfer is twice one half. */
 #define AUDIO_DMA_WORD_COUNT             (AUDIO_DMA_WORDS_PER_HALF * 2U)
+/* ADC knob readings map linearly from mute to unity gain in Q15 format. */
+#define AUDIO_VOLUME_ADC_MAX             4095U
+#define AUDIO_GAIN_Q15_UNITY             32768U
 /* Power-of-two ring size makes index wrapping a fast bit-mask operation. */
 #define AUDIO_RING_CAPACITY_FRAMES       512U
 #define AUDIO_RING_MASK                  (AUDIO_RING_CAPACITY_FRAMES - 1U)
@@ -97,6 +100,11 @@ static volatile uint8_t playback_active;
 /* Set only after enough playback frames are queued to safely start output. */
 static volatile uint8_t playback_running;
 static volatile uint8_t capture_active;
+
+/* Shared with the DMA callbacks; the main loop updates all three together. */
+static volatile uint16_t xlr_input_gain_q15;
+static volatile uint16_t line_input_gain_q15;
+static volatile uint16_t output_gain_q15;
 
 /* Diagnostic counts help distinguish underruns, USB drops, and capture overruns. */
 static volatile uint32_t playback_underrun_frames;
@@ -199,10 +207,28 @@ static int16_t sai_word_to_pcm16(uint32_t word)
   return (int16_t)signed_sample;
 }
 
+static int16_t apply_gain_q15(int16_t sample, uint16_t gain_q15)
+{
+  int32_t scaled = (int32_t)sample * (int32_t)gain_q15;
+
+  /* Round to nearest while keeping signed PCM in range from mute to unity. */
+  if (scaled >= 0)
+  {
+    scaled += (int32_t)(AUDIO_GAIN_Q15_UNITY / 2U);
+  }
+  else
+  {
+    scaled -= (int32_t)(AUDIO_GAIN_Q15_UNITY / 2U);
+  }
+
+  return (int16_t)(scaled / (int32_t)AUDIO_GAIN_Q15_UNITY);
+}
+
 static void fill_transmit_half(uint32_t offset)
 {
   /* Count actual ring reads so missing playback samples can be reported. */
   uint32_t frames_read = 0U;
+  uint16_t gain_q15 = output_gain_q15;
 
   /* Rewrite exactly one half; offset selects the half DMA has just finished. */
   for (uint32_t frame_index = 0U; frame_index < AUDIO_DMA_FRAMES_PER_HALF; ++frame_index)
@@ -218,10 +244,10 @@ static void fill_transmit_half(uint32_t offset)
 
     /* Write the left PCM sample to the left 32-bit SAI slot. */
     sai_tx_dma_buffer[offset + (frame_index * AUDIO_CHANNEL_COUNT)] =
-      pcm16_to_sai_word(frame.left);
+      pcm16_to_sai_word(apply_gain_q15(frame.left, gain_q15));
     /* The following slot carries the right PCM sample. */
     sai_tx_dma_buffer[offset + (frame_index * AUDIO_CHANNEL_COUNT) + 1U] =
-      pcm16_to_sai_word(frame.right);
+      pcm16_to_sai_word(apply_gain_q15(frame.right, gain_q15));
   }
 
   /* Any unfilled slots while playback is running were emitted as silence. */
@@ -240,6 +266,9 @@ static void capture_receive_half(uint32_t offset)
     return;
   }
 
+  uint16_t left_gain_q15 = xlr_input_gain_q15;
+  uint16_t right_gain_q15 = line_input_gain_q15;
+
   /* Convert every completed DMA frame and publish it to the capture ring. */
   for (uint32_t frame_index = 0U; frame_index < AUDIO_DMA_FRAMES_PER_HALF; ++frame_index)
   {
@@ -248,8 +277,10 @@ static void capture_receive_half(uint32_t offset)
     /* Convert the upper 16 bits of each SAI slot back to signed PCM. */
     AudioFrame frame =
     {
-      sai_word_to_pcm16(sai_rx_dma_buffer[word_index]),
-      sai_word_to_pcm16(sai_rx_dma_buffer[word_index + 1U])
+      apply_gain_q15(sai_word_to_pcm16(sai_rx_dma_buffer[word_index]),
+                     left_gain_q15),
+      apply_gain_q15(sai_word_to_pcm16(sai_rx_dma_buffer[word_index + 1U]),
+                     right_gain_q15)
     };
 
     /* If the main loop fell behind, preserve existing data and count the loss. */
@@ -465,6 +496,32 @@ void AudioStream_Task(void)
   {
     update_playback_feedback();
   }
+}
+
+void AudioStream_SetVolumes(uint16_t xlr_input, uint16_t line_input, uint16_t output)
+{
+  if (xlr_input > AUDIO_VOLUME_ADC_MAX) {
+    xlr_input = AUDIO_VOLUME_ADC_MAX;
+  }
+  if (line_input > AUDIO_VOLUME_ADC_MAX) {
+    line_input = AUDIO_VOLUME_ADC_MAX;
+  }
+  if (output > AUDIO_VOLUME_ADC_MAX) {
+    output = AUDIO_VOLUME_ADC_MAX;
+  }
+
+  uint16_t xlr_gain_q15 = (uint16_t)(((uint32_t)xlr_input * AUDIO_GAIN_Q15_UNITY + (AUDIO_VOLUME_ADC_MAX / 2U)) / AUDIO_VOLUME_ADC_MAX);
+  uint16_t line_gain_q15 = (uint16_t)(((uint32_t)line_input * AUDIO_GAIN_Q15_UNITY + (AUDIO_VOLUME_ADC_MAX / 2U)) / AUDIO_VOLUME_ADC_MAX);
+  uint16_t output_gain = (uint16_t)(((uint32_t)output * AUDIO_GAIN_Q15_UNITY + (AUDIO_VOLUME_ADC_MAX / 2U)) / AUDIO_VOLUME_ADC_MAX);
+
+  // Keep a DMA callback from observing a mixture of old and new levels
+  uint32_t primask = __get_PRIMASK();
+  __disable_irq();
+  xlr_input_gain_q15 = xlr_gain_q15;
+  line_input_gain_q15 = line_gain_q15;
+  output_gain_q15 = output_gain;
+  __DMB();
+  __set_PRIMASK(primask);
 }
 
 void AudioStream_GetStats(AudioStreamStats *stats)

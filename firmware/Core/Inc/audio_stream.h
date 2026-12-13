@@ -24,6 +24,10 @@ HAL_StatusTypeDef AudioStream_Start(SAI_HandleTypeDef *sai_tx,
 /* Move complete USB audio frames between TinyUSB's endpoint FIFOs and SAI DMA. */
 void AudioStream_Task(void);
 
+/* Set XLR input, line input, and stereo output levels from 12-bit ADC values. */
+void AudioStream_SetVolumes(uint16_t xlr_input, uint16_t line_input,
+                            uint16_t output);
+
 /* Snapshot counters that are useful to inspect while debugging in the IDE. */
 void AudioStream_GetStats(AudioStreamStats *stats);
 
