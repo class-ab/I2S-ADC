@@ -1,0 +1,5 @@
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/Core/Src/stm32f4xx_hal_msp.c:62:6:HAL_MspInit	16	static
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/Core/Src/stm32f4xx_hal_msp.c:85:6:HAL_ADC_MspInit	24	static
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/Core/Src/stm32f4xx_hal_msp.c:110:6:HAL_ADC_MspDeInit	16	static
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/Core/Src/stm32f4xx_hal_msp.c:133:6:HAL_SAI_MspInit	48	static
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/Core/Src/stm32f4xx_hal_msp.c:226:6:HAL_SAI_MspDeInit	16	static

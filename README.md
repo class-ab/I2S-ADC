@@ -1,6 +1,6 @@
 # I2S-ADC
 
-DIY audio interface for one 6.35mm mono instrument jack (unity gain) and one microphone XLR (NO PHANTOM POWER) with 31.8dB gain in hardware, with one 6.35mm stereo line-level **and** headphone (combined) output! All runs on an STM32F446VET6 microcontroller and a TAC5242 audio codec (ADC + DAC). Software permitting, can also function as a rudimentary guitar effects pedal using DSP (e.g. DaisyDSP) on the STM32.
+DIY audio interface for one 6.35mm mono instrument jack (unity gain) and one microphone XLR (NO PHANTOM POWER) with 31.8dB gain in hardware, with one 6.35mm stereo line-level **and** headphone (combined) output! All runs on an STM32F446VCT6 microcontroller and a TAC5242 audio codec (ADC + DAC). Software permitting, can also function as a rudimentary guitar effects pedal using DSP (e.g. DaisyDSP) on the STM32.
 
 ![e](documentation/media/top_view_back.png)
 
@@ -74,7 +74,7 @@ DIY audio interface for one 6.35mm mono instrument jack (unity gain) and one mic
 
 ![e](documentation/media/schem_TAC5242.png)
 
-#### STM32F446VET6:
+#### STM32F446VCT6:
 
 - 3.3V power from the LDL1117
 

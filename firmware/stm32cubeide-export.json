@@ -12,7 +12,7 @@
       "type": "Executable",
       "toolchain_type": "GCC",
       "toolchain_prefix": "arm-none-eabi-",
-      "mcu": "STM32F446VETx",
+      "mcu": "STM32F446VCTx",
       "board": "genericBoard",
       "sources": [
         { "path": "build/CMakeFiles/4.4.3/CompilerIdC/CMakeCCompilerId.c" },
@@ -21,7 +21,7 @@
         { "path": "Core/Src/stm32f4xx_hal_msp.c" },
         { "path": "Core/Src/stm32f4xx_it.c" },
         { "path": "Core/Src/system_stm32f4xx.c" },
-        { "path": "Core/Startup/startup_stm32f446vetx.s" },
+        { "path": "Core/Startup/startup_stm32f446vctx.s" },
         { "path": "Core/tinyusb-src/class/audio/audio_device.c" },
         { "path": "Core/tinyusb-src/class/audio/audio_host.c" },
         { "path": "Core/tinyusb-src/class/bth/bth_device.c" },
@@ -222,7 +222,7 @@
             {
               "type": "c_linker",
               "options": {
-                      "option.script": "-T\"C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/STM32F446VETX_FLASH.ld\"",
+                      "option.script": "-T\"C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/STM32F446VCTX_FLASH.ld\"",
                       "option.systemcalls": "--specs=nosys.specs",
                       "option.map": "-Wl,-Map=\"I2S-ADC.map\"",
                       "option.gcsections": "-Wl,--gc-sections",
@@ -236,7 +236,7 @@
                   "-mthumb",
                   "--specs=nano.specs",
                   "-mcpu=cortex-m4",
-                  "-T\"C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/STM32F446VETX_FLASH.ld\"",
+                  "-T\"C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/STM32F446VCTX_FLASH.ld\"",
                   "--specs=nosys.specs",
                   "-Wl,-Map=\"I2S-ADC.map\"",
                   "-Wl,--gc-sections",
@@ -289,7 +289,7 @@
       "type": "Executable",
       "toolchain_type": "GCC",
       "toolchain_prefix": "arm-none-eabi-",
-      "mcu": "STM32F446VETx",
+      "mcu": "STM32F446VCTx",
       "board": "genericBoard",
       "sources": [
         { "path": "build/CMakeFiles/4.4.3/CompilerIdC/CMakeCCompilerId.c" },
@@ -298,7 +298,7 @@
         { "path": "Core/Src/stm32f4xx_hal_msp.c" },
         { "path": "Core/Src/stm32f4xx_it.c" },
         { "path": "Core/Src/system_stm32f4xx.c" },
-        { "path": "Core/Startup/startup_stm32f446vetx.s" },
+        { "path": "Core/Startup/startup_stm32f446vctx.s" },
         { "path": "Core/tinyusb-src/class/audio/audio_device.c" },
         { "path": "Core/tinyusb-src/class/audio/audio_host.c" },
         { "path": "Core/tinyusb-src/class/bth/bth_device.c" },
@@ -490,7 +490,7 @@
             {
               "type": "c_linker",
               "options": {
-                      "option.script": "-T\"C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/STM32F446VETX_FLASH.ld\"",
+                      "option.script": "-T\"C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/STM32F446VCTX_FLASH.ld\"",
                       "option.systemcalls": "--specs=nosys.specs",
                       "option.map": "-Wl,-Map=\"I2S-ADC.map\"",
                       "option.gcsections": "-Wl,--gc-sections",
@@ -504,7 +504,7 @@
                   "-mthumb",
                   "--specs=nano.specs",
                   "-mcpu=cortex-m4",
-                  "-T\"C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/STM32F446VETX_FLASH.ld\"",
+                  "-T\"C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/STM32F446VCTX_FLASH.ld\"",
                   "--specs=nosys.specs",
                   "-Wl,-Map=\"I2S-ADC.map\"",
                   "-Wl,--gc-sections",

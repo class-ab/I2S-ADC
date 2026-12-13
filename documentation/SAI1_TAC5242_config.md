@@ -1,4 +1,4 @@
-# STM32F446VETx SAI1 ↔ TAC5242 — Configuration Reference
+# STM32F446VCTx SAI1 ↔ TAC5242 — Configuration Reference
 
 STM32 is the audio **master** (generates BCLK and FSYNC); the TAC5242 runs in **target I2S mode**, 32-bit slots, 48 kHz, stereo, full duplex. Sources: STM32F446 datasheet (DS10693 Rev 11), RM0390 Rev 9, TAC5242 datasheet (SLASF27A). Items marked **(hand-computed)** or **(unverified)** should be checked in CubeMX / the manuals before relying on them.
 

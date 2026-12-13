@@ -6,7 +6,7 @@ target_sources(${PROJECT_NAME} PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/stm32f4xx_hal_msp.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/stm32f4xx_it.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/system_stm32f4xx.c"
-    "${CMAKE_CURRENT_SOURCE_DIR}/Core/Startup/startup_stm32f446vetx.s"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Core/Startup/startup_stm32f446vctx.s"
     "${CMAKE_CURRENT_SOURCE_DIR}/Core/tinyusb-src/class/audio/audio_device.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/Core/tinyusb-src/class/audio/audio_host.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/Core/tinyusb-src/class/bth/bth_device.c"
@@ -110,6 +110,6 @@ target_sources(${PROJECT_NAME} PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_ll_usb.c"
 )
 
-configure_file("${CMAKE_CURRENT_SOURCE_DIR}/STM32F446VETX_FLASH.ld" "${CMAKE_CURRENT_BINARY_DIR}" COPYONLY)
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/STM32F446VCTX_FLASH.ld" "${CMAKE_CURRENT_BINARY_DIR}" COPYONLY)
 
-set_target_properties(${PROJECT_NAME} PROPERTIES LINK_DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/STM32F446VETX_FLASH.ld")
+set_target_properties(${PROJECT_NAME} PROPERTIES LINK_DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/STM32F446VCTX_FLASH.ld")

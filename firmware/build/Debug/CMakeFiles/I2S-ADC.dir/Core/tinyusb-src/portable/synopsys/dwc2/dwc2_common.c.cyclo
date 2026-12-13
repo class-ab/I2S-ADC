@@ -1,0 +1,10 @@
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/Core/tinyusb-src/portable/synopsys/dwc2/dwc2_stm32.h:174:20:dwc2_phy_init	3
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/Core/tinyusb-src/portable/synopsys/dwc2/dwc2_stm32.h:251:20:dwc2_phy_deinit	2
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/Core/tinyusb-src/portable/synopsys/dwc2/dwc2_stm32.h:267:20:dwc2_phy_update	11
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/Core/tinyusb-src/portable/synopsys/dwc2/dwc2_common.c:18:13:reset_core	6
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/Core/tinyusb-src/portable/synopsys/dwc2/dwc2_common.c:42:13:phy_fs_init	1
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/Core/tinyusb-src/portable/synopsys/dwc2/dwc2_common.c:74:13:phy_hs_init	5
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/Core/tinyusb-src/portable/synopsys/dwc2/dwc2_common.c:141:13:check_dwc2	5
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/Core/tinyusb-src/portable/synopsys/dwc2/dwc2_common.c:167:6:dwc2_core_is_highspeed_phy	4
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/Core/tinyusb-src/portable/synopsys/dwc2/dwc2_common.c:180:6:dwc2_core_init	8
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/Core/tinyusb-src/portable/synopsys/dwc2/dwc2_common.c:227:6:dwc2_core_deinit	3

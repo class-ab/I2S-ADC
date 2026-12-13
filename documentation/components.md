@@ -2,9 +2,9 @@ easyeda2kicad --full --lcsc_id=Cx --output  C:\Users\aiden\Documents\GitHub\kica
 
 # MCU
 
-**U1: STM32F446VET6**
+**U1: STM32F446VCT6**
 
-- JLC: https://jlcpcb.com/partdetail/STMicroelectronics-STM32F446VET6/C91929 
+- JLC: https://jlcpcb.com/partdetail/STMicroelectronics-STM32F446VCT6/C2827817
 
 - Datasheet: https://www.st.com/content/ccc/resource/technical/document/datasheet/65/cb/75/50/53/d6/48/24/DM00141306.pdf/files/DM00141306.pdf/jcr:content/translations/en.DM00141306.pdf 
 

@@ -1,0 +1,3 @@
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/build/Debug/CMakeFiles/I2S-ADC.dir
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/build/Debug/CMakeFiles/edit_cache.dir
+C:/Users/aiden/Documents/GitHub/I2S-ADC/firmware/build/Debug/CMakeFiles/rebuild_cache.dir

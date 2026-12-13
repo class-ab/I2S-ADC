@@ -20,8 +20,19 @@ enable_language(C ASM)
 
 set(PROJECT_NAME I2S-ADC)
 
+# Keep the MCU-specific linker script available in the build directory.
+configure_file(
+  "${CMAKE_CURRENT_SOURCE_DIR}/STM32F446VCTX_FLASH.ld"
+  "${CMAKE_CURRENT_BINARY_DIR}/STM32F446VCTX_FLASH.ld"
+  COPYONLY
+)
+
 # Create an executable object type
 add_executable(${PROJECT_NAME})
+
+set_target_properties(${PROJECT_NAME} PROPERTIES
+  LINK_DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/STM32F446VCTX_FLASH.ld"
+)
 
 # Include additional CMake files for flags, components, and files
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/flags.cmake)
@@ -38,7 +49,7 @@ target_sources(${PROJECT_NAME} PRIVATE
   "${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/stm32f4xx_hal_msp.c"
   "${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/stm32f4xx_it.c"
   "${CMAKE_CURRENT_SOURCE_DIR}/Core/Src/system_stm32f4xx.c"
-  "${CMAKE_CURRENT_SOURCE_DIR}/Core/Startup/startup_stm32f446vetx.s"
+  "${CMAKE_CURRENT_SOURCE_DIR}/Core/Startup/startup_stm32f446vctx.s"
 
   "${CMAKE_CURRENT_SOURCE_DIR}/Core/tinyusb-src/tusb.c"
   "${CMAKE_CURRENT_SOURCE_DIR}/Core/tinyusb-src/common/tusb_fifo.c"
