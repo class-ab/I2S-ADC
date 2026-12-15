@@ -4,6 +4,13 @@ DIY audio interface for one 6.35mm mono instrument jack (unity gain) and one mic
 
 BOM + HARDWARE STUFF is at the bottom btw.
 
+# TO DO BEFORE ORDERING:
+
+(got antsy and submitted design review, forgetting i needed to do this stuff)
+
+- round corners of PCB
+- submit to claude/gpt/etc for a full design review to catch any errors (hopefully)
+
 ![e](documentation/media/top_view_back.png)
 
 ![e](documentation/media/top_view_front.png)
